@@ -414,7 +414,7 @@ class AEAdditionsCellInventory(val cellType: com.the9grounds.aeadditions.item.st
         val currentAmount: Long? = cellItems!!.get(what)
         
         if (currentAmount != null && currentAmount > 0L) {
-            if (extractAmount > currentAmount) {
+            if (extractAmount >= currentAmount) {
                 if (mode == Actionable.MODULATE) {
                     cellItems!!.remove(what, currentAmount)
                     saveChanges()

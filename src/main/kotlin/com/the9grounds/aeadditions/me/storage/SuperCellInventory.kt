@@ -420,7 +420,7 @@ class SuperCellInventory(val cell: SuperStorageCell?, val itemStackLocal: ItemSt
         val extractAmount = Math.min(Int.MAX_VALUE.toLong(), amount)
         val currentAmount: Long? = cellItems!!.get(what)
         if (currentAmount != null && currentAmount > 0L) {
-            if (extractAmount > currentAmount) {
+            if (extractAmount >= currentAmount) {
                 if (mode == Actionable.MODULATE) {
                     cellItems!!.remove(what, currentAmount)
                     saveChanges()
